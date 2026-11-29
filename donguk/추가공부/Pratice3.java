@@ -24,20 +24,20 @@ public class Pratice3 {
 
     }
 
-//    static void perm(int cnt) {
-//        if (cnt == R) {
-//            System.out.println(Arrays.toString(b));
-//            return;
-//        }
-//
-//        for (int i = 0; i < N; i++) {
-//            if(visited[i]) continue;
-//            visited[i] = true;
-//            b[cnt] = a[i];
-//            perm(cnt + 1);
-//            visited[i] = false;
-//        }
-//    }
+    static void perm(int cnt) {
+        if (cnt == R) {
+            System.out.println(Arrays.toString(b));
+            return;
+        }
+
+        for (int i = 0; i < N; i++) {
+            if(visited[i]) continue;
+            visited[i] = true;
+            b[cnt] = a[i];
+            perm(cnt + 1);
+            visited[i] = false;
+        }
+    }
 //
 //
 //    static void comb(int cnt, int start) {
