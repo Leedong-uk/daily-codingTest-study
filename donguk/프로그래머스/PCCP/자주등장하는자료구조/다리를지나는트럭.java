@@ -1,11 +1,51 @@
 package donguk.프로그래머스.PCCP.자주등장하는자료구조;
 
+import java.util.ArrayDeque;
+
 public class 다리를지나는트럭 {
     static class Solution{
         public int solution(int bridge_length, int weight, int[] truck_weights){
             int answer = 0;
+            int bridgeLength = bridge_length;
+            int[] truckWeights = truck_weights;
+            int totalWeight = 0;
+            int truckIdx = 0;
+
+            ArrayDeque<Integer> bridge = new ArrayDeque<>();
+
+            for(int i =0; i<bridgeLength; i++){
+                bridge.add(0);
+            }
+
+            while(truckIdx<truckWeights.length){
+                totalWeight -= bridge.poll();
+
+                int truckWeight = truckWeights[truckIdx];
+
+                if(totalWeight+truckWeight<= weight){
+                    bridge.add(truckWeight);
+                    totalWeight += truckWeight;
+                    truckIdx++;
+                }else{
+                    bridge.add(0);
+                }
+
+                answer++;
+            }
+
+            while (totalWeight > 0) {
+                totalWeight -= bridge.poll();
+                answer++;
+            }
+
+
+
+
+
+
             return answer;
         }
+
     }
 
     public static void main(String[] args){
