@@ -1,5 +1,5 @@
 
-package donguk.프로그래머스.동욱문제집;
+package donguk.프로그래머스.동욱문제집.일반풀이;
 
 import java.util.ArrayList;
 import java.util.HashSet;
