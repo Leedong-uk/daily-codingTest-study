@@ -6,12 +6,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 
 public class 퍼즐조각채우기 {
-
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-
-    class Solution {
+    static class Solution {
         ArrayList<ArrayList<int[]>> puzzle;
         ArrayList<ArrayList<int[]>> blank;
 
