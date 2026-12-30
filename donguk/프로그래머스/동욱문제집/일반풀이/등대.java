@@ -1,9 +1,29 @@
 package donguk.프로그래머스.동욱문제집.일반풀이;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class 등대 {
     static class Solution{
+        HashMap<Integer, ArrayList<Integer>> linkedList;
         public int solution(int n, int[][] lightHouse){
             int answer = 0;
+
+            linkedList = new HashMap<>();
+
+            for(int[] light : lightHouse){
+                int from = light[0] -1;
+                int to = light[1] -1;
+
+                linkedList.putIfAbsent(from, new ArrayList<>());
+                linkedList.putIfAbsent(to, new ArrayList<>());
+
+                linkedList.get(from).add(to);
+                linkedList.get(to).add(from);
+            }
+
+
+
             return answer;
         }
     }
